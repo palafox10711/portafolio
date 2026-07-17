@@ -1,0 +1,65 @@
+<section id="contacto" class="section contacto">
+  <div class="container contacto__grid" appReveal>
+    <div class="contacto__intro">
+      <span class="eyebrow">contacto</span>
+      <h2 class="contacto__title">¿Hablamos?</h2>
+      <p class="contacto__lead">
+        Estoy buscando mi primer rol como desarrollador backend junior, presencial
+        o híbrido. Escríbeme por aquí, por el chat, o directo:
+      </p>
+      <ul class="contacto__directos">
+        <li>
+          <span class="contacto__k">email</span>
+          <a [href]="'mailto:' + email">{{ email }}</a>
+        </li>
+        <li>
+          <span class="contacto__k">github</span>
+          <a [href]="github" target="_blank" rel="noopener">github.com/palafox10711</a>
+        </li>
+        <li>
+          <span class="contacto__k">linkedin</span>
+          <a [href]="linkedin" target="_blank" rel="noopener">linkedin.com/in/erick-maldonado-palafox</a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form" (ngSubmit)="enviar()" [formGroup]="form" novalidate>
+      <div class="form__row">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" formControlName="nombre" autocomplete="name"
+               [class.form__err]="campoInvalido('nombre')" placeholder="Tu nombre">
+        @if (campoInvalido('nombre')) {
+          <small class="form__hint">Escribe tu nombre (mín. 2 caracteres).</small>
+        }
+      </div>
+      <div class="form__row">
+        <label for="email">Correo</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email"
+               [class.form__err]="campoInvalido('email')" placeholder="tucorreo@ejemplo.com">
+        @if (campoInvalido('email')) {
+          <small class="form__hint">Ingresa un correo válido.</small>
+        }
+      </div>
+      <div class="form__row">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="4" formControlName="mensaje"
+                  [class.form__err]="campoInvalido('mensaje')"
+                  placeholder="Cuéntame sobre la oportunidad..."></textarea>
+        @if (campoInvalido('mensaje')) {
+          <small class="form__hint">El mensaje debe tener al menos 10 caracteres.</small>
+        }
+      </div>
+      <button type="submit" class="btn btn--primary form__submit" [disabled]="estado() === 'enviando'">
+        {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
+      </button>
+      @if (estado() === 'ok') {
+        <p class="form__msg form__msg--ok">¡Mensaje enviado! Te responderé pronto.</p>
+      }
+      @if (estado() === 'error') {
+        <p class="form__msg form__msg--error">
+          No se pudo enviar. Escríbeme directo a <a [href]="'mailto:' + email">{{ email }}</a>.
+        </p>
+      }
+    </form>
+  </div>
+</section>

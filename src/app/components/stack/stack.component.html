@@ -1,0 +1,32 @@
+<section id="stack" class="section stack">
+  <div class="container" appReveal>
+    <span class="eyebrow">stack</span>
+    <h2 class="stack__title">Con lo que trabajo — y qué tanto</h2>
+    <p class="stack__nota">
+      Sin inflar: marco el nivel real de cada tecnología. Prefiero pocas cosas
+      bien entendidas que una lista larga de promesas.
+    </p>
+    <div class="stack__grid">
+      @for (grupo of grupos; track grupo.titulo) {
+        <div class="stack__group">
+          <h3 class="stack__group-title">{{ grupo.titulo }}</h3>
+          <ul class="stack__list">
+            @for (s of grupo.skills; track s.nombre) {
+              <li class="skill">
+                <span class="skill__name">{{ s.nombre }}</span>
+                <span class="skill__meta">
+                  <span class="skill__dots" [attr.aria-label]="etiqueta(s.nivel)">
+                    @for (d of [1, 2, 3]; track d) {
+                      <span class="skill__dot" [class.skill__dot--on]="d <= s.nivel"></span>
+                    }
+                  </span>
+                  <span class="skill__label">{{ etiqueta(s.nivel) }}</span>
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

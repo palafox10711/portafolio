@@ -1,0 +1,46 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__intro">
+      <span class="eyebrow">desarrollador backend junior · c# / .net</span>
+
+      <h1 class="hero__title">
+        Construyo el <span class="hero__hl">backend</span> que sostiene el producto.
+      </h1>
+
+      <p class="hero__lead">
+        Estudiante de 8º semestre y desarrollador full stack orientado a backend.
+        Trabajo con C#, ASP.NET Core y SQL Server, y aprendo construyendo
+        sistemas reales de principio a fin.
+      </p>
+
+      <div class="hero__status" role="status">
+        <span class="hero__status-dot"></span>
+        <span>disponible · presencial o híbrido · México</span>
+      </div>
+
+      <div class="hero__actions">
+        <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+        <a href="#contacto" class="btn btn--ghost">Contáctame</a>
+      </div>
+    </div>
+
+    <aside class="arch" aria-label="Arquitectura en capas">
+      <div class="arch__label">
+        <span>request</span>
+        <span class="arch__pulse"></span>
+      </div>
+      <div class="arch__stack">
+        @for (capa of capas; track capa.nombre; let i = $index) {
+          <div class="arch__layer" [style.--delay.ms]="i * 220">
+            <div class="arch__layer-main">
+              <span class="arch__num">0{{ i + 1 }}</span>
+              <span class="arch__name">{{ capa.nombre }}</span>
+            </div>
+            <span class="arch__role">{{ capa.rol }}</span>
+          </div>
+        }
+      </div>
+      <div class="arch__caption">// así estructuro mis proyectos</div>
+    </aside>
+  </div>
+</section>

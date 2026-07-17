@@ -1,0 +1,42 @@
+<section id="proyectos" class="section">
+  <div class="container">
+    <div class="proyectos__head" appReveal>
+      <span class="eyebrow">proyectos</span>
+      <h2 class="proyectos__title">Lo que he construido</h2>
+      <p class="proyectos__nota">
+        Cada proyecto existe para dominar un concepto. Aquí está el qué — y el
+        qué aprendí, que es lo que importa.
+      </p>
+    </div>
+
+    <div class="proyectos__grid">
+      @for (p of proyectos; track p.nombre) {
+        <article class="card" [class.card--destacado]="p.destacado" appReveal>
+          <div class="card__top">
+            <h3 class="card__nombre">{{ p.nombre }}</h3>
+            @if (p.destacado) {
+              <span class="card__badge">destacado</span>
+            }
+          </div>
+
+          <p class="card__desc">{{ p.descripcion }}</p>
+
+          <div class="card__aprendizaje">
+            <span class="card__aprendizaje-label">// qué aprendí</span>
+            <p>{{ p.aprendizaje }}</p>
+          </div>
+
+          <ul class="card__stack">
+            @for (tec of p.stack; track tec) {
+              <li>{{ tec }}</li>
+            }
+          </ul>
+
+          <a [href]="p.repo" target="_blank" rel="noopener" class="card__link">
+            Ver código en GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

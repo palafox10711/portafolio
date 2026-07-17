@@ -1,0 +1,14 @@
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="nav__brand" aria-label="Inicio">
+      <span class="nav__dot"></span>
+      <span class="nav__name">erick<span class="nav__ext">.dev</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      @for (enlace of enlaces; track enlace.ancla) {
+        <a [href]="enlace.ancla">{{ enlace.etiqueta }}</a>
+      }
+    </nav>
+    <a href="#contacto" class="nav__cta">Contáctame</a>
+  </div>
+</header>

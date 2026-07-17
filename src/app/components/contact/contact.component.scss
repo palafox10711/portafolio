@@ -1,0 +1,29 @@
+.contacto { border-top: 1px solid var(--line); background: var(--surface); }
+.contacto__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.contacto__title { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 1rem 0 1rem; }
+.contacto__lead { color: var(--muted); max-width: 42ch; margin-bottom: 2rem; }
+.contacto__directos { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.contacto__directos li { display: flex; flex-direction: column; gap: 0.15rem; }
+.contacto__k { font-family: var(--font-mono); font-size: 0.72rem; color: var(--faint); }
+.contacto__directos a { font-family: var(--font-mono); font-size: 0.92rem; color: var(--text); transition: color 0.2s ease; word-break: break-all; }
+.contacto__directos a:hover { color: var(--violet-bright); }
+.form { display: flex; flex-direction: column; gap: 1.1rem; }
+.form__row { display: flex; flex-direction: column; gap: 0.4rem; }
+.form label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.form input, .form textarea {
+  font-family: var(--font-body); font-size: 0.95rem; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.8rem 0.9rem; resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form input::placeholder, .form textarea::placeholder { color: var(--faint); }
+.form input:focus, .form textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-dim); }
+.form__err { border-color: #f87171 !important; }
+.form__hint { font-size: 0.78rem; color: #f87171; }
+.form__submit { margin-top: 0.4rem; align-self: flex-start; }
+.form__submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.form__msg { font-family: var(--font-mono); font-size: 0.85rem; margin-top: 0.3rem; }
+.form__msg--ok { color: var(--ok); }
+.form__msg--error { color: #f87171; }
+.form__msg a { color: var(--violet-bright); text-decoration: underline; }
+@media (max-width: 820px) { .contacto__grid { grid-template-columns: 1fr; gap: 40px; } }

@@ -1,0 +1,63 @@
+@if (abierto()) {
+  <div class="chat" role="dialog" aria-label="Chat con Erick">
+    <div class="chat__header">
+      <div class="chat__header-info">
+        <span class="chat__avatar">E</span>
+        <div>
+          <span class="chat__nombre">Erick Maldonado</span>
+          <span class="chat__estado"><span class="chat__estado-dot"></span> responde por correo</span>
+        </div>
+      </div>
+      <button class="chat__cerrar" (click)="toggle()" aria-label="Cerrar chat">✕</button>
+    </div>
+
+    <div class="chat__mensajes" #scrollArea>
+      @for (m of mensajes(); track $index) {
+        <div class="burbuja" [class.burbuja--visitante]="m.de === 'visitante'">
+          {{ m.texto }}
+        </div>
+      }
+      @if (escribiendo()) {
+        <div class="burbuja burbuja--typing" aria-label="Escribiendo">
+          <span></span><span></span><span></span>
+        </div>
+      }
+    </div>
+
+    <div class="chat__pie">
+      @switch (fase()) {
+        @case ('bot') {
+          <div class="chat__opciones">
+            @for (op of opciones; track op.etiqueta) {
+              <button class="chat__opcion" (click)="elegir(op)">{{ op.etiqueta }}</button>
+            }
+          </div>
+        }
+        @case ('pidiendo-contacto') {
+          <div class="chat__input-row">
+            <input type="email" [(ngModel)]="contactoEmail" placeholder="tu@correo.com"
+                   (keyup.enter)="confirmarContacto()" aria-label="Tu correo">
+            <button class="chat__enviar" (click)="confirmarContacto()" aria-label="Confirmar correo">→</button>
+          </div>
+        }
+        @case ('escribiendo-mensaje') {
+          <div class="chat__input-row">
+            <input type="text" [(ngModel)]="textoMensaje" placeholder="Escribe tu mensaje…"
+                   (keyup.enter)="enviarMensajeDirecto()" [disabled]="enviando()" aria-label="Tu mensaje">
+            <button class="chat__enviar" (click)="enviarMensajeDirecto()" [disabled]="enviando()" aria-label="Enviar">
+              {{ enviando() ? '…' : '→' }}
+            </button>
+          </div>
+        }
+        @case ('enviado') {
+          <button class="chat__opcion chat__opcion--full" (click)="reiniciar()">Hacer otra pregunta</button>
+        }
+      }
+    </div>
+  </div>
+}
+
+<button class="fab" (click)="toggle()" [attr.aria-label]="abierto() ? 'Cerrar chat' : 'Abrir chat'">
+  @if (abierto()) { ✕ } @else { 💬 }
+  @if (!abierto()) { <span class="fab__ping"></span> }
+</button>
